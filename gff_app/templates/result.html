@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Résultat</title>
+
+{% load static %}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="{% static 'gff_app/css/result.css' %}">
+
+</head>
+
+<body class="p-4">
+    <h1>Résultat du traitement du GFF</h1>
+    <div>
+        {{ gff_data|safe }}
+    </div>
+</body>
+</html>

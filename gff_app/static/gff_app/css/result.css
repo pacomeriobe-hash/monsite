@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;600&display=swap');
+
+* {
+    margin: 0px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: normal;
+    background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77);
+    background-attachment: fixed;
+    font-family: 'Roboto Mono', monospace;
+    color: #e0e1dd;
+}
+
+    /* BARRE LATERALE À GAUCHE */
+    #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 200px;
+        height: 100%;
+        background: #05344a;
+        color: rgba(169, 219, 234, 0.7);
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    #sidebar a {
+        color: rgba(169, 219, 234, 0.7);
+        text-decoration: none;
+    }
+
+    #sidebar a:hover {
+        text-decoration: underline;
+    }
+
+    /* CONTENU PRINCIPAL DÉCALÉ */
+    #content {
+        margin-left: 220px;  /* décale pour laisser de la place au sommaire */
+        padding: 20px;
+    }
+
+
+    /* sommaire : */
+
+    .section {
+    display: none;   /* Toutes les sections sont cachées par défaut */
+}
+    .section.active {
+    display: block;  /* Celle qu'on veut afficher */ }
+
+
+    /* ---- CONTAINER DU TABLEAU ---- */
+.dataTables_wrapper {
+    padding: 5px;
+    border-radius: 0px;
+    margin-top: 2px;
+    box-shadow: 0px 4px 20px rgba(102, 199, 255, 0.42);
+    color: antiquewhite ;
+}
+
+/* ---- STYLE DU TABLEAU ---- */
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100%;
+    background: white;
+    overflow: hidden;
+}
+
+/* ---- ENTÊTES ---- */
+table.dataTable thead th {
+    color: #0d1b2a!important;
+    font-weight: bold;
+    padding: 12px !important;
+    text-align: left;
+    background-color: rgba(169, 219, 234, 1);
+}
+
+/* ---- CELLULES ---- */
+table.dataTable tbody td {
+    padding: 10px 15px !important;
+    border-bottom: 1px solid rgba(169, 219, 234, 0.1) !important;
+    color: #1b263b!important;
+}
+
+/* ---- LIGNES ALTERNÉES ---- */
+table.dataTable tbody tr:nth-child(odd) {
+    background: rgba(169, 219, 234, 0.3) !important;
+}
+
+.dataTables_filter label {
+    color: rgba(169, 219, 234, 0.7) !important;   /* Texte bleu scientifique */
+    font-weight: bold; }
+
+.dataTables_info {
+    color: rgba(169, 219, 234, 0.7) !important;   /* Texte bleu scientifique */
+    font-weight: bold; }              /* Permet d'ajouter un fond propre */
+
+/* ---- BARRE DE RECHERCHE ---- */
+.dataTables_filter input {
+    border: 1px solid #87bfff !important;
+    padding: 5px 10px !important;
+    border-radius: 8px;
+    outline: none;
+}
+
+ #table_features {
+     width: calc(100% - 280px);
+     margin-left: 220px;
+ }
+
+ h1,h2{
+     text-align: center;
+ }
+
+
+/* ---- message graph ---- */
+
+/* CONTENEUR GRAPHE */
+.plotly-wrapper {
+    position: relative;
+    display: inline-block;
+}
+/* TOOLTIP */
+.plotly-tooltip {
+    position: absolute;
+    top: 20px;
+    right: -220px;
+    width: 200px;
+
+    background: #fff9c4;           /* jaune pâle */
+    color: #374151;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    line-height: 1.4;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Classe activée par JS */
+.plotly-tooltip.show {
+    opacity: 1;
+    transform: translateX(0);
+}

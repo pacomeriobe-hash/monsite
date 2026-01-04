@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Analyseur GFF</title></head>
+<body>
+    <h1>Importer un fichier GFF</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="gff_file" required>
+        <button type="submit">Envoyer GFF</button>
+        <label>Fichier GFF :</label><br>
+        <input type="file" name="fichier" accept=".gff,.gff3" required><br><br>
+
+        <label>Critère :</label><br>
+        <select name="critere">
+            <option value="genes">Nombre de gènes</option>
+            <option value="longueur">Longueur moyenne</option>
+        </select><br><br>
+
+        <button type="submit">Lancer l’analyse</button>
+    </form>
+</body>
+</html>
